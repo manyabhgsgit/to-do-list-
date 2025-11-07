@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aesthetic To‑Do</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="bg-gradient-to-br from-indigo-50 via-white to-pink-50 min-h-screen text-gray-800" style="font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;">
+  <div class="max-w-6xl mx-auto px-4 py-6">
+    <nav class="flex items-center justify-between bg-white/70 backdrop-blur rounded-2xl shadow border border-white/60 px-4 py-3">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-pink-600"></div>
+        <div class="font-semibold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-pink-600">FocusFlow</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-settings" class="btn-secondary">Settings</button>
+        <button id="btn-theme" class="btn-secondary">Dark</button>
+      </div>
+    </nav>
+
+    <!-- Hero header -->
+    <header class="mt-6 hero border border-white/60 shadow">
+      <div class="orbit"></div>
+      <div class="px-6 py-8 grid md:grid-cols-2 gap-6 items-center relative">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-pink-600">Plan. Focus. Finish.</h1>
+          <p class="mt-2 text-gray-600">A tidy task desk with Pomodoro rhythm and daily motivation, crafted just for you.</p>
+          <div class="mt-3 flex gap-2">
+            <a href="#section-tasks" class="btn-primary">Start Adding Tasks</a>
+            <a href="#section-pomodoro" class="btn-secondary">Jump to Pomodoro</a>
+          </div>
+        </div>
+        <div class="hidden md:block">
+          <svg width="360" height="140" viewBox="0 0 360 140" xmlns="http://www.w3.org/2000/svg" class="mx-auto">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0%" stop-color="#4f46e5"/>
+                <stop offset="100%" stop-color="#ec4899"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="0" x2="1">
+                <stop offset="0%" stop-color="#10b981"/>
+                <stop offset="100%" stop-color="#22d3ee"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="360" height="140" rx="16" fill="#fff" opacity="0.6"/>
+            <circle cx="70" cy="70" r="30" fill="url(#g)" opacity="0.25"/>
+            <circle cx="300" cy="30" r="14" fill="url(#g2)" opacity="0.35"/>
+            <rect x="120" y="44" width="190" height="12" rx="6" fill="url(#g)"/>
+            <rect x="120" y="68" width="150" height="12" rx="6" fill="#e5e7eb"/>
+            <path d="M20 110 C 80 80, 140 130, 200 100 S 320 100, 340 90" stroke="url(#g2)" stroke-width="2" fill="none" opacity="0.6"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky subnav -->
+    <div class="mt-4 sticky top-2 z-10">
+      <div class="bg-white/80 backdrop-blur rounded-2xl shadow border border-white/60 px-2 py-2 flex gap-2 justify-center">
+        <a href="#section-tasks" class="subtab active">Tasks</a>
+        <a href="#section-pomodoro" class="subtab">Pomodoro</a>
+      </div>
+    </div>
+
+    <!-- Quick Motivation section removed by request -->
+
+    <div class="grid gap-6 md:grid-cols-3 mt-6">
+      <main class="md:col-span-2">
+        <section id="section-tasks" class="bg-white/70 backdrop-blur rounded-2xl shadow-lg border border-white/60 p-5 accent-border">
+          <h2 class="section-title">Your Tasks</h2>
+          <div class="flex flex-col gap-3 md:flex-row md:items-center md:gap-3">
+            <input id="todo-input" type="text" placeholder="Add a task and press Enter" class="flex-1 px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent" />
+            <button id="add-btn" class="btn-primary">Add</button>
+          </div>
+
+          <div class="mt-4 grid gap-3 md:grid-cols-3">
+            <div class="flex items-center gap-2">
+              <button data-filter="all" class="filter-btn active">All</button>
+              <button data-filter="active" class="filter-btn">Active</button>
+              <button data-filter="done" class="filter-btn">Done</button>
+            </div>
+            <div class="md:col-span-2 flex items-center gap-2">
+              <input id="search" type="text" placeholder="Search tasks..." class="flex-1 px-3 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-400" />
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <div class="flex items-center justify-between text-sm text-gray-600 mb-2">
+              <div><span id="count-remaining">0</span> remaining · <span id="count-done">0</span> done</div>
+              <div class="w-40 h-2 bg-gray-100 rounded-full overflow-hidden">
+                <div id="progress" class="h-full bg-gradient-to-r from-indigo-600 to-pink-600" style="width:0%"></div>
+              </div>
+            </div>
+            <ul id="todo-list" class="space-y-2" aria-live="polite"></ul>
+            <div id="empty" class="hidden mt-6 text-center text-gray-500">
+              <div class="mx-auto w-28 h-28 rounded-full bg-gradient-to-br from-indigo-100 to-pink-100 flex items-center justify-center">
+                <span class="text-3xl">🗒️</span>
+              </div>
+              <p class="mt-3">No tasks yet. Add your first task above.</p>
+            </div>
+            <!-- History -->
+            <details class="mt-5 bg-white/70 rounded-xl border border-white/60 p-3" id="history">
+              <summary class="cursor-pointer font-semibold text-gray-700">History</summary>
+              <ul id="history-list" class="mt-2 text-sm text-gray-700 space-y-1"></ul>
+              <div class="mt-2"><button id="history-clear" class="btn-secondary">Clear History</button></div>
+            </details>
+            <div class="mt-4 flex gap-2">
+              <button id="btn-export" class="btn-secondary">Export</button>
+              <label class="btn-secondary" for="import-file" style="cursor:pointer;">
+                Import<input id="import-file" type="file" accept="application/json" style="display:none;" />
+              </label>
+            </div>
+          </div>
+
+          <div id="reminder" class="hidden mt-4 text-sm rounded-lg px-3 py-2 bg-yellow-50 text-yellow-800 border border-yellow-200"></div>
+        </section>
+      </main>
+
+      <aside class="space-y-6">
+        <section id="section-pomodoro" class="bg-white/70 backdrop-blur rounded-2xl shadow-lg border border-white/60 p-5">
+          <h2 class="section-title">Pomodoro</h2>
+          <div class="flex items-center gap-4">
+            <div class="pomo-ring" id="pomo-ring">
+              <div class="pomo-ring-inner">
+                <div class="text-2xl font-bold tabular-nums" id="pomo-time">25:00</div>
+              </div>
+            </div>
+            <span id="pomo-label" class="px-2 py-1 rounded-md text-xs bg-indigo-50 text-indigo-700">Focus</span>
+          </div>
+          <div class="mt-4 flex gap-2">
+            <button id="pomo-start" class="btn-primary">Start</button>
+            <button id="pomo-pause" class="btn-secondary">Pause</button>
+            <button id="pomo-reset" class="btn-secondary">Reset</button>
+            <button id="pomo-add-break" class="btn-secondary">Add Break +5m</button>
+          </div>
+          <div class="mt-3 text-sm text-gray-600">25 min focus → 5 min break. Every 4th break is 15 min.</div>
+        </section>
+
+        <!-- Sticky note moved to top for immediate visibility -->
+      </aside>
+    </div>
+
+    <footer class="text-center mt-8 text-sm text-gray-500">
+      <div>Built with Java + vanilla JS. <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-pink-600 font-semibold">FocusFlow</span></div>
+      <div class="mt-1">Local server: <code>http://localhost:8080</code></div>
+    </footer>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="modal" class="fixed inset-0 hidden items-center justify-center">
+    <div class="absolute inset-0 bg-black/30"></div>
+    <div class="relative bg-white rounded-2xl shadow-xl w-full max-w-md p-5 modal-card">
+      <h3 class="section-title">Settings</h3>
+      <div class="grid grid-cols-2 gap-3 mt-2 text-sm">
+        <label>Focus (min)
+          <input id="set-focus" type="number" min="1" class="w-full border border-gray-200 rounded-lg px-2 py-1" value="25"/>
+        </label>
+        <label>Short break (min)
+          <input id="set-short" type="number" min="1" class="w-full border border-gray-200 rounded-lg px-2 py-1" value="5"/>
+        </label>
+        <label>Long break (min)
+          <input id="set-long" type="number" min="1" class="w-full border border-gray-200 rounded-lg px-2 py-1" value="15"/>
+        </label>
+        <label>Long break every
+          <input id="set-interval" type="number" min="1" class="w-full border border-gray-200 rounded-lg px-2 py-1" value="4"/>
+        </label>
+        <label class="col-span-2 flex items-center gap-2 mt-1">
+          <input id="set-sound" type="checkbox"/>
+          <span>Play sound at phase change</span>
+        </label>
+      </div>
+      <div class="mt-4 flex justify-end gap-2">
+        <button id="modal-cancel" class="btn-secondary">Cancel</button>
+        <button id="modal-save" class="btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toast-root" class="fixed bottom-4 right-4 space-y-2 z-50"></div>
+  <!-- Floating Motivation Note -->
+  <div id="float-note" class="float-note">
+    <div class="title">
+      <span>✨ Motivation</span>
+      <button id="float-min" class="min">−</button>
+    </div>
+    <div class="content">
+      <blockquote id="fquote" class="mt-1 text-sm"></blockquote>
+      <div id="ftech" class="mt-1 text-xs opacity-90"></div>
+      <div class="mt-2 flex gap-2">
+        <button id="fnext-quote" class="btn-secondary">New Quote</button>
+        <button id="fnext-tech" class="btn-secondary">New Tip</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
+
+
+
